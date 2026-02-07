@@ -113,7 +113,7 @@ app.post('/todo', async (req, res) => {
         // Insert new todo record into the database with the provided task
         const result = await run('INSERT INTO Todo (task) VALUES (?)', [task]);
         // Return 201 Created status with the new todo id and task
-        res.status(201).json({ id: result.changes, task });
+        res.status(201).json({ task });
     } catch (err) {
         // Log error details to console for debugging
         console.error('Error creating todo:', err.message);
