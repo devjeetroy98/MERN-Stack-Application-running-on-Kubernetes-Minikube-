@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: k8project-frontend
+  labels:
+    app: frontend
+spec:
+  containers:
+  - name: frontend
+    image: k8project-frontend:latest
+    imagePullPolicy: Never
+    ports:
+    - containerPort: 80
+      name: http

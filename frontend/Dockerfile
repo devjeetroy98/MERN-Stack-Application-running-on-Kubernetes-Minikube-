@@ -16,20 +16,20 @@ COPY . .
 # Build the application
 RUN npm run build
 
-# Production stage
-FROM node:lts-alpine
+# Production stage with nginx
+FROM nginx:alpine
 
-# Install a simple HTTP server to serve the built files
-RUN npm install -g serve
+# Copy nginx configuration
+COPY nginx.conf /etc/nginx/nginx.conf
 
 # Set working directory
 WORKDIR /app
 
 # Copy the built application from builder stage
-COPY --from=builder /app/dist /app/dist
+COPY --from=builder /app/dist /usr/share/nginx/html
 
 # Expose port for the frontend
-EXPOSE 5173
+EXPOSE 80
 
-# Start the HTTP server
-CMD ["serve", "-s", "dist", "-l", "5173"]
+# Start nginx
+CMD ["nginx", "-g", "daemon off;"]

@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: k8project-backend
+  labels:
+    app: backend
+spec:
+  containers:
+  - name: backend
+    image: k8project-backend:latest
+    imagePullPolicy: Never
+    ports:
+    - containerPort: 3000
+      name: http
+    env:
+    - name: NODE_ENV
+      value: production
+    - name: PORT
+      value: "3000"
