@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const BASE_URL = 'http://localhost/api'
+const BASE_URL = '/api'
 
 const addTodo = async (task) => {
   try {
